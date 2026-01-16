@@ -34,7 +34,7 @@ signingConfigs {
     create("release") {
         val keystorePath = System.getenv("CM_KEYSTORE_PATH")
 
-        if (keystorePath != null) {
+        if (keystorePath != null && keystorePath.isNotBlank()) {
             storeFile = file(keystorePath)
             storePassword = System.getenv("CM_KEYSTORE_PASSWORD")
             keyAlias = System.getenv("CM_KEY_ALIAS")
@@ -45,11 +45,17 @@ signingConfigs {
 
 buildTypes {
     release {
-        signingConfig = signingConfigs.getByName("release")
+        val keystorePath = System.getenv("CM_KEYSTORE_PATH")
+
+        if (keystorePath != null && keystorePath.isNotBlank()) {
+            signingConfig = signingConfigs.getByName("release")
+        }
+
         isMinifyEnabled = false
         isShrinkResources = false
     }
 }
+
 
 
 }
